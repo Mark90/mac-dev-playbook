@@ -106,6 +106,9 @@ homebrew_installed_packages:
   - glab # gitlab client
   - direnv # automatically activate/deactivate env vars in directories
   - prek # faster pre-commit
+  - bitwarden-cli
+  - taskwarrior-tui
+  - tasksh
 
 homebrew_taps:
   - johanhaleby/kubetail
