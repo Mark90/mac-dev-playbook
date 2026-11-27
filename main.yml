@@ -21,6 +21,14 @@
       become: false
       tags: ['always']
 
+    - name: Ensure ~/.config/git/identities
+      file:
+        path: ~/.config/git/identities
+        state: directory
+        mode: '0700'
+      become: false
+      tags: ['always']
+
   roles:
     - role: elliotweiser.osx-command-line-tools
     - role: geerlingguy.mac.homebrew
