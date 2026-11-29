@@ -40,6 +40,7 @@ dotfiles_files:
   - .gnupg/gpg-agent.conf
   - .config/git/identities/github.gitconfig
   - .config/git/identities/gitlab_surf.gitconfig
+  - .config/task/managed.rc
 
 homebrew_installed_packages:
   - autoconf
