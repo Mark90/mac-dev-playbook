@@ -13,7 +13,7 @@
 
 - name: Install Taskwarrior backup LaunchAgent
   ansible.builtin.copy:
-    dest: "{{ '~/Library/LaunchAgents/com.local.taskwarrior-backup.plist' | expanduser }}"
+    dest: "{{ '~/Library/LaunchAgents/' ~ tw_backup_launchagent_name ~ '.plist' | expanduser }}"
     mode: "0644"
     content: |
       <?xml version="1.0" encoding="UTF-8"?>
@@ -22,7 +22,7 @@
       <plist version="1.0">
       <dict>
         <key>Label</key>
-        <string>com.local.taskwarrior-backup</string>
+        <string>{{ tw_backup_launchagent_name }}</string>
         <key>ProgramArguments</key>
         <array>
           <string>/bin/bash</string>
@@ -38,4 +38,12 @@
         <string>{{ tw_backup_logfile | expanduser }}</string>
       </dict>
       </plist>
+  notify: Restart taskwarrior backup agent
+
+- name: Ensure TaskWarrior LaunchAgent job is loaded
+  ansible.builtin.command:
+    cmd: launchctl print gui/{{ ansible_user_uid }}/{{ tw_backup_launchagent_name }}
+  register: tw_backup_agent
+  failed_when: false
+  changed_when: tw_backup_agent.rc != 0
   notify: Restart taskwarrior backup agent
