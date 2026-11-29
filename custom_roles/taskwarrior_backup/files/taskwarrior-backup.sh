@@ -6,8 +6,6 @@ DEST="~/Documents/Backups/taskwarrior"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 LOG="$DEST/backup.log"
 
-mkdir -p "$DEST"
-
 exec 9>"$DEST/.backup.lock"
 if ! flock -n 9; then
   printf '%s Skipping backup, another run still holds the lock.\n' \
