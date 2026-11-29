@@ -200,3 +200,4 @@ post_provision_tasks:
   - tasks/symlink-brew-kegs.yml
   - tasks/bc4key.yml
   - tasks/brew-post-install.yml
+  - tasks/init-taskwarrior.yml
