@@ -10,61 +10,48 @@
       include_vars: "{{ item }}"
       with_fileglob:
         - "{{ playbook_dir }}/config.yml"
-      tags: ['always']
+      tags: ["always"]
 
-    # The dotfiles role symlinks without creating parent dirs, and gpg demands 0700.
-    - name: Ensure ~/.gnupg exists before gpg-agent.conf is linked into it.
-      file:
-        path: ~/.gnupg
-        state: directory
-        mode: '0700'
-      become: false
-      tags: ['always']
-
-    - name: Ensure ~/.config/git/identities
-      file:
-        path: ~/.config/git/identities
-        state: directory
-        mode: '0700'
-      become: false
-      tags: ['always']
+    - import_tasks: tasks/dotfile-dirs.yml
+      when: configure_dotfiles
+      tags: ["dotfiles"]
 
   roles:
     - role: elliotweiser.osx-command-line-tools
     - role: geerlingguy.mac.homebrew
-      tags: ['homebrew']
+      tags: ["homebrew"]
     - role: geerlingguy.dotfiles
       when: configure_dotfiles
-      tags: ['dotfiles']
+      tags: ["dotfiles"]
     - role: geerlingguy.mac.mas
       when: mas_installed_apps or mas_installed_app_ids
-      tags: ['mas']
+      tags: ["mas"]
     - role: geerlingguy.mac.dock
       when: configure_dock
-      tags: ['dock']
+      tags: ["dock"]
 
   tasks:
     - import_tasks: tasks/sudoers.yml
       when: configure_sudoers
-      tags: ['sudoers']
+      tags: ["sudoers"]
 
     - import_tasks: tasks/terminal.yml
       when: configure_terminal
-      tags: ['terminal']
+      tags: ["terminal"]
 
     - import_tasks: tasks/osx.yml
       when: configure_osx
-      tags: ['osx']
+      tags: ["osx"]
 
     - import_tasks: tasks/extra-packages.yml
-      tags: ['extra-packages']
+      tags: ["extra-packages"]
 
     - import_tasks: tasks/sublime-text.yml
       when: configure_sublime
-      tags: ['sublime-text']
+      tags: ["sublime-text"]
 
     - name: Run post-provision task files in a block.
-      tags: ['post']
+      tags: ["post"]
       block:
         - name: Run configured post-provision ansible task files.
           include_tasks: "{{ outer_item }}"

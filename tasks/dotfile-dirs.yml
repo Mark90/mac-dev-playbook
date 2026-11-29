@@ -1,0 +1,16 @@
+# Create directories for dotfiles
+- name: Ensure ~/.gnupg exists before gpg-agent.conf is linked into it.
+  file:
+    path: ~/.gnupg
+    state: directory
+    mode: "0700"
+  become: false
+  tags: ["always"]
+
+- name: Ensure ~/.config/git/identities
+  file:
+    path: ~/.config/git/identities
+    state: directory
+    mode: "0700"
+  become: false
+  tags: ["always"]
