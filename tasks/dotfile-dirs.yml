@@ -14,3 +14,9 @@
     mode: "0700"
   become: false
   tags: ["always"]
+
+- name: Ensure ~/.config/task/ for taskwarrior
+  file:
+    path: ~/.config/task/
+    state: directory
+    mode: "0755"
