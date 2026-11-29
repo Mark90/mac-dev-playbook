@@ -1,0 +1,5 @@
+---
+- name: Restart taskwarrior backup agent
+  community.general.launchd:
+    name: com.local.taskwarrior-backup
+    state: restarted

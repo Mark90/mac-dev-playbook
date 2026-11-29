@@ -133,6 +133,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [{ name = "ansible", specifier = ">=12.3.0" }]
 
+[package.metadata.requires-dev]
+dev = []
+
 [[package]]
 name = "markupsafe"
 version = "3.0.4"

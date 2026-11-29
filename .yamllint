@@ -5,6 +5,10 @@ rules:
   line-length:
     max: 180
     level: warning
+  document-start: disable
+  comments:
+    min-spaces-from-content: 1
+  braces: disable
 
 ignore: |
   .github/stale.yml

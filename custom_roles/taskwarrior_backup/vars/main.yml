@@ -1,0 +1,3 @@
+tw_data_dir: "~/Documents/taskwarrior"
+tw_data_backup_dir: "~/Documents/Backups/taskwarrior"
+tw_backup_logfile: "{{ tw_data_backup_dir }}/launchd.log"

@@ -1,0 +1,41 @@
+- name: Ensure backup directory for Taskwarrior data
+  ansible.builtin.file:
+    path: "{{ tw_data_backup_dir }}"
+    state: directory
+    mode: "0750"
+  tags: ["dotfiles"]
+
+- name: Copy backup script
+  ansible.builtin.copy:
+    src: taskwarrior-backup.sh
+    dest: "{{ tw_backup_script_path | expanduser }}"
+    mode: "0750"
+
+- name: Install Taskwarrior backup LaunchAgent
+  ansible.builtin.copy:
+    dest: "{{ '~/Library/LaunchAgents/com.local.taskwarrior-backup.plist' | expanduser }}"
+    mode: "0644"
+    content: |
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+        "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0">
+      <dict>
+        <key>Label</key>
+        <string>com.local.taskwarrior-backup</string>
+        <key>ProgramArguments</key>
+        <array>
+          <string>/bin/bash</string>
+          <string>{{ tw_backup_script_path | expanduser }}</string>
+        </array>
+        <key>StartInterval</key>
+        <integer>21600</integer>
+        <key>RunAtLoad</key>
+        <false/>
+        <key>StandardOutPath</key>
+        <string>{{ tw_backup_logfile | expanduser }}</string>
+        <key>StandardErrorPath</key>
+        <string>{{ tw_backup_logfile | expanduser }}</string>
+      </dict>
+      </plist>
+  notify: Restart taskwarrior backup agent
