@@ -11,13 +11,6 @@ notify_error() {
 }
 trap notify_error ERR
 
-exec 9>"$DEST/.backup.lock"
-if ! flock -n 9; then
-  printf '%s Skipping backup, another run still holds the lock.\n' \
-    "$(date '+%Y-%m-%d %H:%M:%S')" | tee -a "$LOG"
-  exit 0
-fi
-
 printf '%s Backup started.\n' "$(date '+%Y-%m-%d %H:%M:%S')" | tee -a "$LOG"
 
 ARCHIVE="$DEST/task-$STAMP.tar.gz"
