@@ -6,6 +6,11 @@ DEST="~/Documents/Backups/taskwarrior"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 LOG="$DEST/backup.log"
 
+notify_error() {
+  osascript -e 'display notification "Taskwarrior backup FAILED — see backup.log and launchd.log" with title "com.local.taskwarrior-backup" sound name "Basso"' || true
+}
+trap notify_error ERR
+
 exec 9>"$DEST/.backup.lock"
 if ! flock -n 9; then
   printf '%s Skipping backup, another run still holds the lock.\n' \
