@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-TASKDATA="~/Documents/taskwarrior"
-DEST="~/Documents/Backups/taskwarrior"
+TASKDATA="$HOME/Documents/task-warrior"
+DEST="$HOME/Documents/Backups/taskwarrior"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 LOG="$DEST/backup.log"
 
